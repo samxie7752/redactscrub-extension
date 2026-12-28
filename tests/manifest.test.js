@@ -66,6 +66,21 @@ describe('manifest and extension hygiene', () => {
     }
   });
 
+  it('wires every data-i18n key in popup.html to both EN and DE locales', () => {
+    const html = fs.readFileSync(path.join(root, 'popup.html'), 'utf8');
+    const en = readJson('_locales/en/messages.json');
+    const de = readJson('_locales/de/messages.json');
+    const keys = new Set();
+    for (const match of html.matchAll(/data-i18n(?:-placeholder)?="([^"]+)"/g)) {
+      keys.add(match[1]);
+    }
+    expect(keys.size).toBeGreaterThan(10);
+    for (const key of keys) {
+      expect(en[key]?.message, `EN ${key}`).toBeTruthy();
+      expect(de[key]?.message, `DE ${key}`).toBeTruthy();
+    }
+  });
+
   it('ships all declared icon files', () => {
     const iconPaths = new Set([
       ...Object.values(manifest.icons),

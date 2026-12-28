@@ -3,6 +3,34 @@ import { validatePiiCandidate } from './src/core/pii-check.js';
 
 const $ = (id) => document.getElementById(id);
 
+// ---------- Lightweight i18n (falls back to static English HTML) ----------
+function applyI18n() {
+  if (
+    typeof chrome === 'undefined' ||
+    !chrome.i18n ||
+    typeof chrome.i18n.getMessage !== 'function'
+  ) {
+    return;
+  }
+  const getMessage = (key) => {
+    try {
+      return chrome.i18n.getMessage(key) || '';
+    } catch (_) {
+      return '';
+    }
+  };
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const msg = getMessage(el.dataset.i18n);
+    if (msg) el.textContent = msg;
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+    const msg = getMessage(el.dataset.i18nPlaceholder);
+    if (msg) el.setAttribute('placeholder', msg);
+  });
+}
+
+applyI18n();
+
 // ---------- Tabs ----------
 const tabs = [
   { button: $('tab-btn-scan'), panel: $('panel-scan') },
@@ -31,6 +59,9 @@ const riskBadge = $('risk-badge');
 const scanMeta = $('scan-meta');
 const revisionCount = $('revision-count');
 const ocgWarning = $('ocg-warning');
+const encryptedWarning = $('encrypted-warning');
+const tooLargeWarning = $('too-large-warning');
+const partialWarning = $('partial-warning');
 const infoList = $('info-list');
 const infoEmpty = $('info-empty');
 const markerList = $('marker-list');
@@ -59,6 +90,9 @@ function renderScan(result, fileName) {
     scanMeta.textContent = `${fileName} · ${result.byteLength} B`;
     revisionCount.textContent = '—';
     ocgWarning.classList.add('hidden');
+    encryptedWarning.classList.add('hidden');
+    tooLargeWarning.classList.add('hidden');
+    partialWarning.classList.add('hidden');
     infoList.textContent = '';
     infoEmpty.classList.remove('hidden');
     infoEmpty.textContent = 'File does not start with %PDF-.';
@@ -67,13 +101,55 @@ function renderScan(result, fileName) {
     return;
   }
 
+  if (result.tooLarge) {
+    riskBadge.textContent = 'File > 25 MB';
+    riskBadge.classList.add('is-risky');
+    scanMeta.textContent = `${fileName} · ${result.byteLength} B · PDF ${result.pdfVersion ?? '?'}`;
+    revisionCount.textContent = '—';
+    tooLargeWarning.classList.remove('hidden');
+    encryptedWarning.classList.add('hidden');
+    partialWarning.classList.add('hidden');
+    ocgWarning.classList.add('hidden');
+    infoList.textContent = '';
+    infoEmpty.classList.remove('hidden');
+    infoEmpty.textContent = 'No plain /Info metadata fields found.';
+    markerList.textContent = '';
+    const noneLi = document.createElement('li');
+    noneLi.className = 'is-safe';
+    noneLi.textContent = 'Heuristic check: none found';
+    markerList.append(noneLi);
+    markerEmpty.classList.add('hidden');
+    return;
+  }
+
   const risky = result.totalRiskCount > 0;
-  riskBadge.textContent = `${result.totalRiskCount} risk${result.totalRiskCount === 1 ? '' : 's'}`;
-  riskBadge.classList.toggle('is-risky', risky);
-  scanMeta.textContent = `${fileName} · ${result.byteLength} B · PDF ${result.pdfVersion ?? '?'}`;
+  if (result.encrypted) {
+    riskBadge.textContent = 'Encrypted · Cannot Inspect';
+    riskBadge.classList.add('is-risky');
+  } else if (result.partialScan) {
+    riskBadge.textContent =
+      result.totalRiskCount === 0
+        ? 'Partial scan · /ObjStm'
+        : `${result.totalRiskCount} risk${result.totalRiskCount === 1 ? '' : 's'} + partial`;
+    riskBadge.classList.add('is-risky');
+  } else if (risky) {
+    riskBadge.textContent = `${result.totalRiskCount} risk${result.totalRiskCount === 1 ? '' : 's'}`;
+    riskBadge.classList.add('is-risky');
+  } else {
+    riskBadge.textContent = '0 obvious risks';
+    riskBadge.classList.remove('is-risky');
+  }
+
+  scanMeta.textContent = `${fileName} · ${result.byteLength} B · PDF ${result.pdfVersion ?? '?'} · rev ${result.revisionsCount}`;
   revisionCount.textContent = String(result.revisionsCount);
 
-  ocgWarning.classList.toggle('hidden', !result.markers.optionalContent);
+  tooLargeWarning.classList.add('hidden');
+  encryptedWarning.classList.toggle('hidden', !result.encrypted);
+  partialWarning.classList.toggle('hidden', !result.partialScan);
+  ocgWarning.classList.toggle(
+    'hidden',
+    !result.markers.optionalContent || result.encrypted
+  );
 
   infoList.textContent = '';
   const infoEntries = Object.entries(result.infoFields);
@@ -103,7 +179,7 @@ function renderScan(result, fileName) {
   if (hits.length === 0) {
     const li = document.createElement('li');
     li.className = 'is-safe';
-    li.textContent = 'Clean';
+    li.textContent = 'Heuristic check: none found';
     markerList.append(li);
   }
 }
@@ -112,7 +188,7 @@ async function handleFile(file) {
   if (!file) return;
   try {
     const buffer = await file.arrayBuffer();
-    const result = scanPdfBuffer(buffer);
+    const result = await scanPdfBuffer(buffer);
     renderScan(result, file.name || 'document.pdf');
   } catch (_) {
     scanEmpty.classList.remove('hidden');
@@ -120,9 +196,13 @@ async function handleFile(file) {
   }
 }
 
-fileInput.addEventListener('change', () => {
+fileInput.addEventListener('change', async () => {
   const file = fileInput.files && fileInput.files[0];
-  void handleFile(file);
+  try {
+    await handleFile(file);
+  } finally {
+    fileInput.value = '';
+  }
 });
 
 dropzone.addEventListener('dragover', (e) => {

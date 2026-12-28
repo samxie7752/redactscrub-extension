@@ -16,5 +16,71 @@
   },
   "menuMetadata": {
     "message": "RedactScrub: Metadaten-Bereiniger öffnen"
+  },
+  "uiPill": {
+    "message": "100 % lokal · 0 Uploads"
+  },
+  "uiTabScan": {
+    "message": "PDF-Risikocheck"
+  },
+  "uiTabPii": {
+    "message": "PII- & Cmd+A-Check"
+  },
+  "uiDropTitle": {
+    "message": "PDF hier ablegen oder klicken zum Auswählen"
+  },
+  "uiDropSub": {
+    "message": "Prüfung nur im Popup-Speicher — die Datei verlässt Ihr Gerät nie."
+  },
+  "uiEncryptedWarning": {
+    "message": "PDF ist verschlüsselt. Versteckte Metadaten, Textebenen und OCGs können erst nach dem Entschlüsseln geprüft werden."
+  },
+  "uiTooLargeWarning": {
+    "message": "Der schnelle Popup-Scan ist auf 25 MB begrenzt. Für größere Dateien bitte die RedactScrub-Web-App öffnen."
+  },
+  "uiPartialWarning": {
+    "message": "Einige komprimierte Objektströme (/ObjStm) konnten im Schnellscan nicht vollständig entpackt werden. Vor dem Teilen den vollständigen RedactScrub-Parser ausführen."
+  },
+  "uiDisclaimer": {
+    "message": "Nur schnelle Heuristik — vor dem Versenden immer den vollständigen RedactScrub-Parser + Cmd+A-Check ausführen."
+  },
+  "uiBtnRedact": {
+    "message": "Lokal schwärzen & bereinigen →"
+  },
+  "uiBtnMetadata": {
+    "message": "Metadaten-Bereiniger →"
+  },
+  "uiPrivacyNote": {
+    "message": "100 % lokal im Popup-Speicher — wird nie gesendet oder gespeichert."
+  },
+  "uiPiiPlaceholder": {
+    "message": "z. B. DE89 3704 0044 0532 0130 00 oder 123-45-6789"
+  },
+  "uiCheckBtn": {
+    "message": "Format prüfen"
+  },
+  "uiStepsTitle": {
+    "message": "Cmd+A / Ctrl+A-Forensik-Schnellcheck"
+  },
+  "uiStep1": {
+    "message": "Geschwärztes PDF öffnen und Cmd+A (Mac) bzw. Ctrl+A (Win) drücken."
+  },
+  "uiStep2": {
+    "message": "Kopieren und in einen beliebigen Klartext-Editor einfügen."
+  },
+  "uiStep3": {
+    "message": "Nach geschwärzten Namen oder Nummern suchen (oder auf □□□-Tofu-Zeichen prüfen)."
+  },
+  "uiStep4": {
+    "message": "Erscheint geschwärzter Text, war die Schwärzung nur eine visuelle Überlagerung — mit RedactScrub neu durchführen."
+  },
+  "uiSampleLink": {
+    "message": "Manipulierte Beispiel-PDF testen →"
+  },
+  "uiFooterPrivacy": {
+    "message": "Datenschutzerklärung"
+  },
+  "uiFooterZero": {
+    "message": "0 Netzwerkanfragen · 0 Cookies · 0 Tracking"
   }
 }

@@ -16,5 +16,71 @@
   },
   "menuMetadata": {
     "message": "RedactScrub: Open Metadata Scrubber"
+  },
+  "uiPill": {
+    "message": "100% Local · 0 Uploads"
+  },
+  "uiTabScan": {
+    "message": "PDF Risk Check"
+  },
+  "uiTabPii": {
+    "message": "PII & Cmd+A Check"
+  },
+  "uiDropTitle": {
+    "message": "Drop a PDF here or click to choose"
+  },
+  "uiDropSub": {
+    "message": "Scanned in popup memory — the file never leaves your device."
+  },
+  "uiEncryptedWarning": {
+    "message": "PDF is encrypted. Hidden metadata, text layers, and OCGs cannot be inspected until decrypted."
+  },
+  "uiTooLargeWarning": {
+    "message": "Quick popup scan is limited to 25 MB. Open RedactScrub web workbench for larger files."
+  },
+  "uiPartialWarning": {
+    "message": "Some compressed object streams (/ObjStm) could not be fully unpacked in quick scan. Run RedactScrub full parser before sharing."
+  },
+  "uiDisclaimer": {
+    "message": "Quick heuristic scan only — always run RedactScrub full parser + Cmd+A check before sending."
+  },
+  "uiBtnRedact": {
+    "message": "Redact & Scrub Locally →"
+  },
+  "uiBtnMetadata": {
+    "message": "Metadata Scrubber →"
+  },
+  "uiPrivacyNote": {
+    "message": "100% local in popup memory — never sent or saved."
+  },
+  "uiPiiPlaceholder": {
+    "message": "e.g. DE89 3704 0044 0532 0130 00 or 123-45-6789"
+  },
+  "uiCheckBtn": {
+    "message": "Check Format"
+  },
+  "uiStepsTitle": {
+    "message": "Cmd+A / Ctrl+A forensic quick check"
+  },
+  "uiStep1": {
+    "message": "Open your redacted PDF and press Cmd+A (Mac) or Ctrl+A (Win)."
+  },
+  "uiStep2": {
+    "message": "Copy, then paste into any plain-text editor."
+  },
+  "uiStep3": {
+    "message": "Search for redacted names or numbers (or check for □□□ tofu characters)."
+  },
+  "uiStep4": {
+    "message": "If any redacted text appears, the redaction was only a visual overlay — redo it with RedactScrub."
+  },
+  "uiSampleLink": {
+    "message": "Try Sample Poisoned PDF →"
+  },
+  "uiFooterPrivacy": {
+    "message": "Privacy Policy"
+  },
+  "uiFooterZero": {
+    "message": "0 network requests · 0 cookies · 0 tracking"
   }
 }

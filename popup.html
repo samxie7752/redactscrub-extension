@@ -14,7 +14,7 @@
       </div>
       <span class="pill">
         <span class="dot" aria-hidden="true"></span>
-        100% Local · 0 Uploads
+        <span data-i18n="uiPill">100% Local · 0 Uploads</span>
       </span>
     </header>
 
@@ -26,6 +26,7 @@
         role="tab"
         aria-selected="true"
         aria-controls="panel-scan"
+        data-i18n="uiTabScan"
       >
         PDF Risk Check
       </button>
@@ -36,6 +37,7 @@
         role="tab"
         aria-selected="false"
         aria-controls="panel-pii"
+        data-i18n="uiTabPii"
       >
         PII &amp; Cmd+A Check
       </button>
@@ -44,8 +46,12 @@
     <main class="content">
       <section id="panel-scan" class="panel" role="tabpanel" aria-labelledby="tab-btn-scan">
         <div id="dropzone" class="dropzone" tabindex="0">
-          <p class="drop-title">Drop a PDF here or click to choose</p>
-          <p class="drop-sub">Scanned in popup memory — the file never leaves your device.</p>
+          <p class="drop-title" data-i18n="uiDropTitle">
+            Drop a PDF here or click to choose
+          </p>
+          <p class="drop-sub" data-i18n="uiDropSub">
+            Scanned in popup memory — the file never leaves your device.
+          </p>
           <input
             type="file"
             id="file-input"
@@ -64,6 +70,19 @@
           <div class="result-head">
             <span id="risk-badge" class="risk-badge">0 risks</span>
             <span id="scan-meta" class="scan-meta"></span>
+          </div>
+
+          <div id="encrypted-warning" class="warning hidden" data-i18n="uiEncryptedWarning">
+            PDF is encrypted. Hidden metadata, text layers, and OCGs cannot be
+            inspected until decrypted.
+          </div>
+          <div id="too-large-warning" class="warning hidden" data-i18n="uiTooLargeWarning">
+            Quick popup scan is limited to 25 MB. Open RedactScrub web workbench for
+            larger files.
+          </div>
+          <div id="partial-warning" class="warning hidden" data-i18n="uiPartialWarning">
+            Some compressed object streams (/ObjStm) could not be fully unpacked in
+            quick scan. Run RedactScrub full parser before sharing.
           </div>
 
           <div class="stat-row">
@@ -87,6 +106,11 @@
             <ul id="marker-list" class="marker-list"></ul>
             <p id="marker-empty" class="muted hidden">No hidden structure markers found.</p>
           </div>
+
+          <p class="disclaimer" data-i18n="uiDisclaimer">
+            Quick heuristic scan only — always run RedactScrub full parser + Cmd+A check
+            before sending.
+          </p>
         </div>
 
         <div class="actions">
@@ -95,6 +119,7 @@
             href="https://redactscrub.com/"
             target="_blank"
             rel="noopener noreferrer"
+            data-i18n="uiBtnRedact"
           >
             Redact &amp; Scrub Locally →
           </a>
@@ -103,6 +128,7 @@
             href="https://redactscrub.com/remove-pdf-metadata/"
             target="_blank"
             rel="noopener noreferrer"
+            data-i18n="uiBtnMetadata"
           >
             Metadata Scrubber →
           </a>
@@ -115,7 +141,7 @@
         role="tabpanel"
         aria-labelledby="tab-btn-pii"
       >
-        <p class="privacy-note">
+        <p class="privacy-note" data-i18n="uiPrivacyNote">
           100% local in popup memory — never sent or saved.
         </p>
 
@@ -125,10 +151,16 @@
             id="pii-input"
             class="input"
             placeholder="e.g. DE89 3704 0044 0532 0130 00 or 123-45-6789"
+            data-i18n-placeholder="uiPiiPlaceholder"
             aria-label="PII value to check"
             spellcheck="false"
           />
-          <button type="submit" id="pii-check-btn" class="btn btn-primary btn-inline">
+          <button
+            type="submit"
+            id="pii-check-btn"
+            class="btn btn-primary btn-inline"
+            data-i18n="uiCheckBtn"
+          >
             Check Format
           </button>
         </form>
@@ -139,18 +171,28 @@
         </div>
 
         <div class="block">
-          <h3 class="block-title">Cmd+A / Ctrl+A forensic quick check</h3>
+          <h3 class="block-title" data-i18n="uiStepsTitle">
+            Cmd+A / Ctrl+A forensic quick check
+          </h3>
           <ol class="steps">
-            <li>Open your redacted PDF and press <kbd>Cmd+A</kbd> (Mac) or <kbd>Ctrl+A</kbd> (Win).</li>
-            <li>Copy, then paste into any plain-text editor.</li>
-            <li>Search for redacted names or numbers (or check for <code>□□□</code> tofu characters).</li>
-            <li>If any redacted text appears, the redaction was only a visual overlay — redo it with RedactScrub.</li>
+            <li data-i18n="uiStep1">
+              Open your redacted PDF and press Cmd+A (Mac) or Ctrl+A (Win).
+            </li>
+            <li data-i18n="uiStep2">Copy, then paste into any plain-text editor.</li>
+            <li data-i18n="uiStep3">
+              Search for redacted names or numbers (or check for □□□ tofu characters).
+            </li>
+            <li data-i18n="uiStep4">
+              If any redacted text appears, the redaction was only a visual overlay —
+              redo it with RedactScrub.
+            </li>
           </ol>
           <a
             class="inline-link"
             href="https://redactscrub.com/"
             target="_blank"
             rel="noopener noreferrer"
+            data-i18n="uiSampleLink"
           >
             Try Sample Poisoned PDF →
           </a>
@@ -163,10 +205,11 @@
         href="https://redactscrub.com/privacy/"
         target="_blank"
         rel="noopener noreferrer"
+        data-i18n="uiFooterPrivacy"
       >
         Privacy Policy
       </a>
-      <span>0 network requests · 0 cookies · 0 tracking</span>
+      <span data-i18n="uiFooterZero">0 network requests · 0 cookies · 0 tracking</span>
     </footer>
 
     <script type="module" src="popup.js"></script>
