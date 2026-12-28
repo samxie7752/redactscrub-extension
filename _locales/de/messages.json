@@ -1,0 +1,20 @@
+{
+  "extName": {
+    "message": "RedactScrub — PDF-Metadaten & Risiko-Check"
+  },
+  "extShortName": {
+    "message": "RedactScrub"
+  },
+  "extDesc": {
+    "message": "Versteckte PDF-Metadaten, Revisionen & OCG-Ebenen offline ohne Upload prüfen, plus schneller PII-Prüfziffern-Check."
+  },
+  "actionTitle": {
+    "message": "RedactScrub Offline-Check"
+  },
+  "menuRedact": {
+    "message": "RedactScrub: Offline-PDF-Schwärzung öffnen"
+  },
+  "menuMetadata": {
+    "message": "RedactScrub: Metadaten-Bereiniger öffnen"
+  }
+}

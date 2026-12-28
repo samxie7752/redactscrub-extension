@@ -1,0 +1,14 @@
+{
+  "name": "redactscrub-extension",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zero-sensitive-permission offline PDF risk & PII checksum Chrome extension for redactscrub.com",
+  "scripts": {
+    "test": "vitest run",
+    "pack": "node scripts/pack.mjs"
+  },
+  "devDependencies": {
+    "vitest": "^4.1.12"
+  }
+}

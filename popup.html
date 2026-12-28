@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RedactScrub Offline Check</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="" width="24" height="24" class="logo" />
+        <span class="brand-name">RedactScrub</span>
+      </div>
+      <span class="pill">
+        <span class="dot" aria-hidden="true"></span>
+        100% Local · 0 Uploads
+      </span>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Tools">
+      <button
+        type="button"
+        id="tab-btn-scan"
+        class="tab is-active"
+        role="tab"
+        aria-selected="true"
+        aria-controls="panel-scan"
+      >
+        PDF Risk Check
+      </button>
+      <button
+        type="button"
+        id="tab-btn-pii"
+        class="tab"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-pii"
+      >
+        PII &amp; Cmd+A Check
+      </button>
+    </nav>
+
+    <main class="content">
+      <section id="panel-scan" class="panel" role="tabpanel" aria-labelledby="tab-btn-scan">
+        <div id="dropzone" class="dropzone" tabindex="0">
+          <p class="drop-title">Drop a PDF here or click to choose</p>
+          <p class="drop-sub">Scanned in popup memory — the file never leaves your device.</p>
+          <input
+            type="file"
+            id="file-input"
+            accept="application/pdf,.pdf"
+            class="file-input"
+            aria-label="Choose a PDF file"
+          />
+        </div>
+
+        <div id="scan-empty" class="hint">
+          Checks hidden /Info metadata, incremental revisions (%EOF), XMP, annotations,
+          forms, attachments, JavaScript, OCG layers, and encryption markers.
+        </div>
+
+        <div id="scan-results" class="results hidden">
+          <div class="result-head">
+            <span id="risk-badge" class="risk-badge">0 risks</span>
+            <span id="scan-meta" class="scan-meta"></span>
+          </div>
+
+          <div class="stat-row">
+            <span class="stat-label">Incremental revisions (%%EOF)</span>
+            <span id="revision-count" class="stat-value">0</span>
+          </div>
+
+          <div id="ocg-warning" class="warning hidden">
+            <strong>Optional Content Groups detected.</strong> Layers can hide text that
+            looks deleted. Use Paranoid Full-Flatten before sharing.
+          </div>
+
+          <div class="block">
+            <h3 class="block-title">/Info metadata fields</h3>
+            <ul id="info-list" class="list"></ul>
+            <p id="info-empty" class="muted hidden">No plain /Info metadata fields found.</p>
+          </div>
+
+          <div class="block">
+            <h3 class="block-title">Hidden structure markers</h3>
+            <ul id="marker-list" class="marker-list"></ul>
+            <p id="marker-empty" class="muted hidden">No hidden structure markers found.</p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <a
+            class="btn btn-primary"
+            href="https://redactscrub.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Redact &amp; Scrub Locally →
+          </a>
+          <a
+            class="btn btn-secondary"
+            href="https://redactscrub.com/remove-pdf-metadata/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Metadata Scrubber →
+          </a>
+        </div>
+      </section>
+
+      <section
+        id="panel-pii"
+        class="panel hidden"
+        role="tabpanel"
+        aria-labelledby="tab-btn-pii"
+      >
+        <p class="privacy-note">
+          100% local in popup memory — never sent or saved.
+        </p>
+
+        <form id="pii-form" class="pii-form" autocomplete="off">
+          <input
+            type="text"
+            id="pii-input"
+            class="input"
+            placeholder="e.g. DE89 3704 0044 0532 0130 00 or 123-45-6789"
+            aria-label="PII value to check"
+            spellcheck="false"
+          />
+          <button type="submit" id="pii-check-btn" class="btn btn-primary btn-inline">
+            Check Format
+          </button>
+        </form>
+
+        <div id="pii-result" class="pii-result hidden">
+          <p id="pii-type" class="pii-type"></p>
+          <p id="pii-summary" class="pii-summary"></p>
+        </div>
+
+        <div class="block">
+          <h3 class="block-title">Cmd+A / Ctrl+A forensic quick check</h3>
+          <ol class="steps">
+            <li>Open your redacted PDF and press <kbd>Cmd+A</kbd> (Mac) or <kbd>Ctrl+A</kbd> (Win).</li>
+            <li>Copy, then paste into any plain-text editor.</li>
+            <li>Search for the hidden names, numbers, or shows <code>□□□</code> tofu garbage.</li>
+            <li>If any redacted text appears, the redaction was only a visual overlay — redo it with RedactScrub.</li>
+          </ol>
+          <a
+            class="inline-link"
+            href="https://redactscrub.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Try Sample Poisoned PDF →
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a
+        href="https://redactscrub.com/privacy/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Privacy Policy
+      </a>
+      <span>0 network requests · 0 cookies · 0 tracking</span>
+    </footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

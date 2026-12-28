@@ -1,0 +1,20 @@
+{
+  "extName": {
+    "message": "RedactScrub — PDF Metadata & Risk Checker"
+  },
+  "extShortName": {
+    "message": "RedactScrub"
+  },
+  "extDesc": {
+    "message": "Inspect hidden PDF metadata, revisions & OCG layers offline with zero uploads, plus quick PII checksum validation."
+  },
+  "actionTitle": {
+    "message": "RedactScrub Offline Check"
+  },
+  "menuRedact": {
+    "message": "RedactScrub: Open Offline PDF Redactor"
+  },
+  "menuMetadata": {
+    "message": "RedactScrub: Open Metadata Scrubber"
+  }
+}
