@@ -68,12 +68,14 @@ export function isValidDeSteuerId(raw) {
   }
   if (repeatedDigits !== 1) return false;
 
-  // Modulus-11 check digit: weights 1..10 left-to-right; remainder 10 maps to 0.
-  let sum = 0;
+  // ISO/IEC 7064 Mod 11,10 check digit per § 139b AO.
+  let product = 10;
   for (let i = 0; i < 10; i++) {
-    sum += (digits.charCodeAt(i) - 48) * (i + 1);
+    let sum = ((digits.charCodeAt(i) - 48) + product) % 10;
+    if (sum === 0) sum = 10;
+    product = (2 * sum) % 11;
   }
-  let check = sum % 11;
+  let check = 11 - product;
   if (check === 10) check = 0;
   return digits.charCodeAt(10) - 48 === check;
 }

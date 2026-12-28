@@ -24,13 +24,13 @@ describe('pii-check', () => {
   });
 
   it('validates German 11-digit Steuer-ID distribution and Mod-11/10 check digit', () => {
-    expect(isValidDeSteuerId('65929970487')).toBe(true);
-    expect(isValidDeSteuerId('659 299 704 87')).toBe(true);
+    expect(isValidDeSteuerId('65929970489')).toBe(true);
+    expect(isValidDeSteuerId('659 299 704 89')).toBe(true);
     // Wrong check digit
-    expect(isValidDeSteuerId('65929970489')).toBe(false);
+    expect(isValidDeSteuerId('65929970487')).toBe(false);
     // Leading zero forbidden
     expect(isValidDeSteuerId('05929970487')).toBe(false);
-    // Valid checksum but no repeated digit in first 10 positions
+    // Repeated-digit distribution rule still enforced
     expect(isValidDeSteuerId('12345678900')).toBe(false);
     // Wrong length
     expect(isValidDeSteuerId('1234567890')).toBe(false);
@@ -55,7 +55,7 @@ describe('pii-check', () => {
       type: 'credit_card',
       valid: true,
     });
-    expect(validatePiiCandidate('65929970487')).toMatchObject({
+    expect(validatePiiCandidate('65929970489')).toMatchObject({
       type: 'de_steuer_id',
       valid: true,
     });

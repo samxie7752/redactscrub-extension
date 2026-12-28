@@ -94,10 +94,7 @@ function renderScan(result, fileName) {
 
   markerList.textContent = '';
   const hits = Object.entries(result.markers).filter(([, hit]) => hit);
-  markerEmpty.classList.toggle('hidden', hits.length > 0);
-  if (hits.length === 0) {
-    markerEmpty.textContent = 'No hidden structure markers found.';
-  }
+  markerEmpty.classList.add('hidden');
   for (const [key] of hits) {
     const li = document.createElement('li');
     li.textContent = MARKER_LABELS[key] || key;
