@@ -2,7 +2,8 @@
 
 Minimal Manifest V3 Chrome extension for offline PDF risk quick-scan and local PII checksum validation. Built with zero sensitive permissions (`contextMenus` only), zero runtime dependencies, zero network requests, and zero tracking.
 
-> **Chrome Web Store listing:** submitted & pending review — install link will be added once approved.
+> **Install in 1 Click (Free · Chrome / Edge / Brave):**
+> **[RedactScrub on Chrome Web Store](https://chromewebstore.google.com/detail/jphmjellpgbfolanpjkleepmmkfclhbg)**
 
 ---
 
@@ -35,10 +36,10 @@ Quick audit command:
 
 ```bash
 cat manifest.json
-git grep -E 'fetch\(|XMLHttpRequest|WebSocket|sendBeacon|host_permissions' -- ':!README.md'
+git grep -E 'fetch\(|XMLHttpRequest|WebSocket|sendBeacon|host_permissions' -- ':!README.md' ':!tests/'
 ```
 
-*(The `git grep` command should return zero matches.)*
+*(The `git grep` command checks all runtime extension files and should return zero matches.)*
 
 ---
 
